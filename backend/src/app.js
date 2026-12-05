@@ -1,19 +1,21 @@
 const express = require('express');
+const cors = require('cors');
 const taskRoutes = require('./routes/taskRoutes');
 
 const app = express();
 
-// Middleware: parses incoming JSON bodies (needed for POST/PUT in next step).
-// Without this, req.body would be undefined on JSON requests.
+// Allow the React dev server (localhost:5173) to call this API.
+app.use(cors({ origin: 'http://localhost:5173' }));
+
+// Parse incoming JSON bodies
 app.use(express.json());
 
-// Health-check route
+// Health-check
 app.get('/', (req, res) => {
   res.send('TaskFlow API is running');
 });
 
-// Mount the task router at /api/tasks.
-// So router.get('/') inside taskRoutes becomes GET /api/tasks.
+// Routes
 app.use('/api/tasks', taskRoutes);
 
 module.exports = app;
